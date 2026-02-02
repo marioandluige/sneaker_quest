@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNEAKER QUEST | The Ultimate Sneaker Destination</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .font-brand {
+            font-family: 'Oswald', sans-serif;
+        }
+        /* Hero Styling */
+        .hero-section {
+            position: relative;
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: url('https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&q=80&w=2000') no-repeat center center;
+            background-size: cover;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Video Section Styling */
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+            background-color: #000;
+        }
+
+        .play-button-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            transition: opacity 0.3s ease;
+        }
+
+        .play-button-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .content-card {
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .content-card:hover {
+            transform: translateY(-12px);
+        }
+    </style>
+</head>
+<body class="text-gray-900">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0">
+                    <h1 class="text-3xl font-brand tracking-widest text-black uppercase">SNEAKER QUEST</h1>
+                </div>
+                <div class="hidden lg:block">
+                    <div class="ml-10 flex items-baseline space-x-10">
+                        <a href="#" class="hover:text-red-600 px-3 py-2 text-sm font-bold tracking-widest uppercase transition">New Arrivals</a>
+                        <a href="#" class="hover:text-red-600 px-3 py-2 text-sm font-bold tracking-widest uppercase transition">Brands</a>
+                        <a href="#" class="hover:text-red-600 px-3 py-2 text-sm font-bold tracking-widest uppercase transition">Journal</a>
+                        <a href="#" class="bg-black text-white px-8 py-3 rounded-none text-sm font-bold tracking-widest uppercase hover:bg-red-600 transition">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Top Image Hero Section -->
+    <header class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content text-center text-white px-4">
+            <h2 class="text-6xl md:text-9xl font-brand mb-6 tracking-tighter uppercase leading-none">Gear for your<br>Quest</h2>
+            <p class="text-lg md:text-2xl mb-12 font-light max-w-3xl mx-auto leading-relaxed tracking-widest uppercase">
+                究極の一足を探し求める、すべての冒険者へ。
+            </p>
+            <a href="#products" class="inline-block bg-white text-black px-12 py-5 font-bold tracking-widest uppercase hover:bg-black hover:text-white transition-all transform">
+                Explore Now
+            </a>
+        </div>
+    </header>
+
+    <!-- Video Promotion Section (Click to Play) -->
+    <section class="py-24 bg-white px-4">
+        <div class="max-w-7xl mx-auto text-center mb-16">
+            <span class="text-red-600 font-brand tracking-[0.3em] uppercase text-sm">On Court & Street</span>
+            <h3 class="text-4xl md:text-6xl font-brand tracking-tighter uppercase mt-2">Motion in Quest</h3>
+            <p class="text-gray-500 mt-4 tracking-widest uppercase text-xs">Click to Play/Pause Video</p>
+        </div>
+        
+        <div class="video-container" id="videoContainer">
+            <!-- Play Button Icon Overlay -->
+            <div id="playButton" class="play-button-overlay">
+                <div class="w-24 h-24 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/40 hover:scale-110 transition-transform duration-300">
+                    <svg class="w-10 h-10 text-white translate-x-1" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- 動画ファイル s01.mp4 -->
+            <video id="promoVideo" loop playsinline class="w-full h-auto block">
+                <source src="s01.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </section>
+
+    <!-- Product Section -->
+    <section id="products" class="py-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-gray-50 rounded-t-[4rem]">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-4">
+            <div>
+                <span class="text-sm font-bold text-red-600 tracking-[0.3em] uppercase block mb-2">New Season</span>
+                <h3 class="text-5xl font-brand tracking-tighter uppercase">Featured Quests</h3>
+            </div>
+            <a href="#" class="text-sm font-bold border-b-2 border-black pb-1 hover:text-red-600 hover:border-red-600 transition tracking-widest uppercase">View All Quests</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-16">
+            <!-- Item 1 -->
+            <div class="content-card group cursor-pointer">
+                <div class="aspect-[4/5] mb-8 overflow-hidden bg-gray-200 relative">
+                    <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&q=80&w=800" alt="" class="object-cover w-full h-full group-hover:scale-110 transition duration-700">
+                    <div class="absolute top-6 left-6 bg-black text-white text-[10px] font-bold tracking-widest px-4 py-2 uppercase">New Arrival</div>
+                </div>
+                <h4 class="font-brand text-2xl mb-2 text-gray-900 uppercase tracking-tight">Quest-01 "Pure White"</h4>
+                <p class="text-gray-400 text-sm mb-4 tracking-widest uppercase font-bold">Ultra Performance</p>
+                <p class="font-bold text-xl">¥18,400</p>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="content-card group cursor-pointer">
+                <div class="aspect-[4/5] mb-8 overflow-hidden bg-gray-200 relative">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=800" alt="" class="object-cover w-full h-full group-hover:scale-110 transition duration-700">
+                    <div class="absolute top-6 left-6 bg-red-600 text-white text-[10px] font-bold tracking-widest px-4 py-2 uppercase">Hot Item</div>
+                </div>
+                <h4 class="font-brand text-2xl mb-2 text-gray-900 uppercase tracking-tight">Retro Legend "Crimson"</h4>
+                <p class="text-gray-400 text-sm mb-4 tracking-widest uppercase font-bold">Vintage Icon</p>
+                <p class="font-bold text-xl text-red-600">¥22,000</p>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="content-card group cursor-pointer">
+                <div class="aspect-[4/5] mb-8 overflow-hidden bg-gray-200 relative">
+                    <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&q=80&w=800" alt="" class="object-cover w-full h-full group-hover:scale-110 transition duration-700">
+                    <div class="absolute top-6 left-6 bg-black text-white text-[10px] font-bold tracking-widest px-4 py-2 uppercase">Rare</div>
+                </div>
+                <h4 class="font-brand text-2xl mb-2 text-gray-900 uppercase tracking-tight">Neon Prism "Flash"</h4>
+                <p class="text-gray-400 text-sm mb-4 tracking-widest uppercase font-bold">Special Edition</p>
+                <p class="font-bold text-xl">¥25,600</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-24 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12">
+                <div>
+                    <h1 class="text-4xl font-brand tracking-widest text-black uppercase mb-6">SNEAKER QUEST</h1>
+                    <p class="text-gray-400 text-xs tracking-widest font-bold">THE ULTIMATE EQUIPMENT FOR MODERN ADVENTURERS.</p>
+                </div>
+                <div class="flex space-x-12 mt-8 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-black transition uppercase text-xs font-bold tracking-widest">Instagram</a>
+                    <a href="#" class="text-gray-400 hover:text-black transition uppercase text-xs font-bold tracking-widest">Twitter</a>
+                </div>
+            </div>
+            <div class="pt-12 border-t border-gray-100 text-[10px] text-gray-400 uppercase tracking-[0.4em] flex flex-col md:flex-row justify-between items-center gap-6">
+                <div>&copy; 2025 SNEAKER QUEST GUILD. ALL RIGHTS RESERVED.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Controller Logic -->
+    <script>
+        const videoContainer = document.getElementById('videoContainer');
+        const video = document.getElementById('promoVideo');
+        const playButton = document.getElementById('playButton');
+
+        videoContainer.addEventListener('click', () => {
+            if (video.paused) {
+                video.play();
+                playButton.classList.add('hidden');
+            } else {
+                video.pause();
+                playButton.classList.remove('hidden');
+            }
+        });
+
+        // Show button again when video ends (if not looping)
+        video.addEventListener('ended', () => {
+            playButton.classList.remove('hidden');
+        });
+    </script>
+
+</body>
+</html>
